@@ -1,0 +1,126 @@
+﻿@model BookMyNest.Models.Booking
+
+@{
+    ViewData["Title"] = "Booking Invoice";
+
+    int nights = (Model.CheckOutDate.Date - Model.CheckInDate.Date).Days;
+    decimal pricePerNight = Model.Room?.RoomType?.PricePerNight ?? 0;
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 no-print">
+        <h2>Booking Invoice</h2>
+
+        <button onclick="window.print()" class="btn btn-primary">
+            Print Invoice
+        </button>
+    </div>
+
+    <div class="card shadow p-4" id="invoice">
+
+        <div class="text-center mb-4">
+            <h1 class="text-primary">BookMyNest</h1>
+            <h4>Hotel Booking Invoice</h4>
+            <p>Thank you for choosing BookMyNest!</p>
+        </div>
+
+        <hr />
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <h5>Guest Details</h5>
+                <p><strong>Name:</strong> @Model.GuestName</p>
+                <p><strong>Email:</strong> @Model.Email</p>
+                <p><strong>Mobile:</strong> @Model.Phone</p>
+            </div>
+
+            <div class="col-md-6 text-md-end">
+                <h5>Invoice Details</h5>
+                <p><strong>Invoice No:</strong> INV-@Model.BookingId</p>
+                <p><strong>Booking ID:</strong> @Model.BookingId</p>
+                <p><strong>Date:</strong> @DateTime.Today.ToString("dd-MM-yyyy")</p>
+                <p><strong>Status:</strong> @Model.Status</p>
+            </div>
+        </div>
+
+        <h5>Room Details</h5>
+
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Room Number</th>
+                    <th>Room Type</th>
+                    <th>Check-In</th>
+                    <th>Check-Out</th>
+                    <th>Nights</th>
+                    <th>Price / Night</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>@Model.Room?.RoomNumber</td>
+                    <td>@Model.Room?.RoomType?.Name</td>
+                    <td>@Model.CheckInDate.ToString("dd-MM-yyyy")</td>
+                    <td>@Model.CheckOutDate.ToString("dd-MM-yyyy")</td>
+                    <td>@nights</td>
+                    <td>₹@pricePerNight.ToString("N2")</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="row justify-content-end mt-4">
+            <div class="col-md-5">
+                <table class="table">
+                    <tr>
+                        <th>Total Nights</th>
+                        <td>@nights</td>
+                    </tr>
+
+                    <tr>
+                        <th>Price Per Night</th>
+                        <td>₹@pricePerNight.ToString("N2")</td>
+                    </tr>
+
+                    <tr class="table-success">
+                        <th>Grand Total</th>
+                        <th>₹@Model.TotalAmount.ToString("N2")</th>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <hr />
+
+        <div class="text-center mt-3">
+            <h5>Thank You!</h5>
+            <p>We hope you enjoyed your stay.</p>
+            <p><strong>BookMyNest Hotel Management System</strong></p>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    @@media print {
+        .no-print {
+            display: none !important;
+        }
+
+        body {
+            background: white !important;
+        }
+
+        .card {
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+        .container {
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+    }
+</style>

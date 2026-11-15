@@ -1,0 +1,58 @@
+﻿@model BookMyNest.Models.Room
+
+@{
+    ViewData["Title"] = "Edit Room";
+}
+
+<h2>Edit Room</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="RoomId" />
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="RoomNumber" class="form-label">
+            Room Number
+        </label>
+
+        <input asp-for="RoomNumber" class="form-control" />
+        <span asp-validation-for="RoomNumber"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="RoomTypeId" class="form-label">
+            Room Type
+        </label>
+
+        <select asp-for="RoomTypeId"
+                asp-items="ViewBag.RoomTypeId"
+                class="form-select">
+            <option value="">Select Room Type</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Status" class="form-label">
+            Status
+        </label>
+
+        <select asp-for="Status" class="form-select">
+            <option value="Available">Available</option>
+            <option value="Occupied">Occupied</option>
+            <option value="Maintenance">Maintenance</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Update Room
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Back
+    </a>
+
+</form>

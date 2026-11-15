@@ -1,0 +1,84 @@
+﻿@model BookMyNest.Models.Booking
+
+@{
+    ViewData["Title"] = "New Booking";
+}
+
+<h2 class="mb-4">Create New Booking</h2>
+
+<form asp-action="Create" method="post">
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger mb-3"></div>
+
+    <h5>Guest Details</h5>
+
+    <div class="mb-3">
+        <label asp-for="GuestName" class="form-label">Guest Name</label>
+        <input asp-for="GuestName" class="form-control"
+               placeholder="Enter guest name" />
+        <span asp-validation-for="GuestName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label">Email</label>
+        <input asp-for="Email" class="form-control"
+               placeholder="Enter email" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Phone" class="form-label">Mobile Number</label>
+        <input asp-for="Phone" class="form-control"
+               placeholder="Enter mobile number" />
+        <span asp-validation-for="Phone" class="text-danger"></span>
+    </div>
+
+    <hr />
+
+    <h5>Booking Details</h5>
+
+    <div class="mb-3">
+        <label asp-for="RoomId" class="form-label">Select Room</label>
+        <select asp-for="RoomId"
+                asp-items="ViewBag.RoomId"
+                class="form-select">
+            <option value="">Select Room</option>
+        </select>
+        <span asp-validation-for="RoomId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CheckInDate" class="form-label">Check-In Date</label>
+        <input asp-for="CheckInDate" type="date" class="form-control" />
+        <span asp-validation-for="CheckInDate" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CheckOutDate" class="form-label">Check-Out Date</label>
+        <input asp-for="CheckOutDate" type="date" class="form-control" />
+        <span asp-validation-for="CheckOutDate" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NumberOfGuests" class="form-label">
+            Number of Guests
+        </label>
+        <input asp-for="NumberOfGuests" type="number"
+               min="1" class="form-control" />
+        <span asp-validation-for="NumberOfGuests" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Confirm Booking
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Back
+    </a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

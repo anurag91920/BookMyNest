@@ -1,0 +1,124 @@
+﻿@model BookMyNest.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container-fluid mt-4">
+
+    <h2 class="mb-4">Admin Dashboard</h2>
+
+    <div class="row g-3">
+
+        <div class="col-md-4 col-lg">
+            <div class="card text-white bg-primary shadow">
+                <div class="card-body">
+                    <h6>Total Rooms</h6>
+                    <h2>@Model.TotalRooms</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg">
+            <div class="card text-white bg-success shadow">
+                <div class="card-body">
+                    <h6>Available Rooms</h6>
+                    <h2>@Model.AvailableRooms</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg">
+            <div class="card text-white bg-warning shadow">
+                <div class="card-body">
+                    <h6>Occupied Rooms</h6>
+                    <h2>@Model.OccupiedRooms</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg">
+            <div class="card text-white bg-info shadow">
+                <div class="card-body">
+                    <h6>Total Bookings</h6>
+                    <h2>@Model.TotalBookings</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg">
+            <div class="card text-white bg-dark shadow">
+                <div class="card-body">
+                    <h6>Booking Value</h6>
+                    <h2>₹@Model.Revenue.ToString("N2")</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow mt-4">
+        <div class="card-body">
+            <h5>Room Occupancy</h5>
+
+            <h4>@Model.OccupancyRate.ToString("0.0")%</h4>
+
+            <div class="progress" style="height: 22px;">
+                <div class="progress-bar bg-success"
+                     role="progressbar"
+                     style="width: @Model.OccupancyRate%">
+                    @Model.OccupancyRate.ToString("0.0")%
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow mt-4">
+        <div class="card-header">
+            <h5 class="mb-0">Recent Bookings</h5>
+        </div>
+
+        <div class="card-body table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Guest Name</th>
+                        <th>Room Number</th>
+                        <th>Check-In</th>
+                        <th>Check-Out</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.RecentBookings.Any())
+                    {
+                        @foreach (var booking in Model.RecentBookings)
+                        {
+                            <tr>
+                                <td>@booking.BookingId</td>
+                                <td>@booking.GuestName</td>
+                                <td>@booking.Room?.RoomNumber</td>
+                                <td>@booking.CheckInDate.ToString("dd-MM-yyyy")</td>
+                                <td>@booking.CheckOutDate.ToString("dd-MM-yyyy")</td>
+                                <td>₹@booking.TotalAmount.ToString("N2")</td>
+                                <td>@booking.Status</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center">
+                                No bookings found.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

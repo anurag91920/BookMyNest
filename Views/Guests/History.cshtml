@@ -1,0 +1,74 @@
+﻿@model IEnumerable<BookMyNest.Models.Booking>
+
+@{
+    ViewData["Title"] = "Guest Booking History";
+    var guest = ViewBag.Guest as BookMyNest.Models.Guest;
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4>Guest Booking History</h4>
+        </div>
+
+        <div class="card-body">
+            <h5>@guest?.GuestName</h5>
+            <p class="mb-1">Email: @guest?.Email</p>
+            <p class="mb-0">Phone: @guest?.Phone</p>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-header">
+            <h5 class="mb-0">Booking Records</h5>
+        </div>
+
+        <div class="card-body table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Room</th>
+                        <th>Room Type</th>
+                        <th>Check-In</th>
+                        <th>Check-Out</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var booking in Model)
+                        {
+                            <tr>
+                                <td>@booking.BookingId</td>
+                                <td>@booking.Room?.RoomNumber</td>
+                                <td>@booking.Room?.RoomType?.Name</td>
+                                <td>@booking.CheckInDate.ToString("dd-MM-yyyy")</td>
+                                <td>@booking.CheckOutDate.ToString("dd-MM-yyyy")</td>
+                                <td>₹@booking.TotalAmount.ToString("N2")</td>
+                                <td>@booking.Status</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center">
+                                No booking history found for this guest.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary mt-3">
+        Back to Guest List
+    </a>
+
+</div>
